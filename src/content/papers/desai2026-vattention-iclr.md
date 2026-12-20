@@ -11,7 +11,7 @@ authors:
   - "Ion Stoica"
 venue: "ICLR 2026"
 year: 2026
-scholarOrder: 7
+scholarOrder: 8
 projects: [epsilon-engine, epsilon-edge]
 demos: []
 posts: []
