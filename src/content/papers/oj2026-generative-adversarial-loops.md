@@ -9,7 +9,7 @@ authors:
   - "Aditya Desai"
 venue: "arXiv preprint"
 year: 2026
-scholarOrder: 4
+scholarOrder: 5
 pdfUrl: https://arxiv.org/abs/2610.11458
 projects: [research-engineer]
 demos: []
