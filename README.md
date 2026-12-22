@@ -9,7 +9,7 @@ Live: https://epsilon-prime.github.io/
 | Add… | Create / edit this file | Also update (cross-links) |
 |------|-------------------------|---------------------------|
 | **Project** | `src/content/projects/<slug>.md` | On related paper/demo/post files: add `projects: [<slug>]`. List people/papers/demos/posts in the project frontmatter. |
-| **Paper** | `src/content/papers/<slug>.md` | Project: `papers: [<slug>]`. Paper: `projects`, `demos`, `posts`. |
+| **Paper** | `src/content/papers/<slug>.md` | Project: `papers: [<slug>]`. Paper: `projects`, `demos`, `posts`. Publications lists conference/journal/thesis venues under Published, and the 10 newest arXiv/unpublished entries under Latest preprints. |
 | **Demo** | `src/content/demos/<slug>.md` | Project: `demos: [<slug>]`. Demo: `projects`, `papers`, `posts`. |
 | **Blog / tutorial** | `src/content/posts/<slug>.md` (`type: blog` or `tutorial`) | Project: `posts: [<slug>]`. Post: `projects`, `papers`, `demos`. |
 | **Person** | `src/content/people/<slug>.md` | Projects that include them: `people: [<slug>]`. |
@@ -54,7 +54,7 @@ Body text here.
 ---
 title: Paper Title
 authors: [Name One, Name Two]
-venue: Venue 2026
+venue: Venue 2026   # use "arXiv preprint" until a conference/journal version exists
 year: 2026
 scholarOrder: 1   # Google Scholar pubdate rank (1 = newest); drives list order
 abstract: Short abstract.

@@ -416,6 +416,11 @@ html[data-theme="dark"] .hero-logo-img.for-dark {
   white-space: nowrap;
 }
 
+.section-note {
+  margin: -0.25rem 0 1rem;
+  max-width: 42rem;
+}
+
 .stack {
   display: grid;
   gap: 0.85rem;
