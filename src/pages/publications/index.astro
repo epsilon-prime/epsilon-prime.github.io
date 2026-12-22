@@ -16,29 +16,7 @@ const preprints = papers.filter(isPreprintPaper).slice(0, PREPRINT_LIST_LIMIT);
 
 <BaseLayout title="Publications" description="Papers from Epsilon Prime Research.">
   <h1 class="page-title">Publications</h1>
-  <p class="page-intro">Published papers and the latest preprints from the lab and collaborators.</p>
-
-  {
-    published.length > 0 && (
-      <section class="section">
-        <div class="section-head">
-          <h2>Published</h2>
-        </div>
-        <div class="stack">
-          {published.map((paper) => (
-            <a class="list-item" href={paths.paper(paper.id)}>
-              <h3>{paper.data.title}</h3>
-              <p class="meta">
-                {paper.data.authors.join(', ')}
-                {paper.data.venue ? ` · ${paper.data.venue}` : ''}
-                {paper.data.year != null ? ` · ${paper.data.year}` : ''}
-              </p>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
+  <p class="page-intro">The latest preprints and published papers from the lab and collaborators.</p>
 
   {
     preprints.length > 0 && (
@@ -59,6 +37,28 @@ const preprints = papers.filter(isPreprintPaper).slice(0, PREPRINT_LIST_LIMIT);
         </p>
         <div class="stack">
           {preprints.map((paper) => (
+            <a class="list-item" href={paths.paper(paper.id)}>
+              <h3>{paper.data.title}</h3>
+              <p class="meta">
+                {paper.data.authors.join(', ')}
+                {paper.data.venue ? ` · ${paper.data.venue}` : ''}
+                {paper.data.year != null ? ` · ${paper.data.year}` : ''}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    published.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>Published</h2>
+        </div>
+        <div class="stack">
+          {published.map((paper) => (
             <a class="list-item" href={paths.paper(paper.id)}>
               <h3>{paper.data.title}</h3>
               <p class="meta">

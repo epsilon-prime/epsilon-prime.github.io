@@ -6,7 +6,7 @@ authors:
   - "Gaurav Gupta"
   - "Anshumali Shrivastava"
 year: 2024
-scholarOrder: 24
+scholarOrder: 25
 projects: []
 demos: []
 posts: []
