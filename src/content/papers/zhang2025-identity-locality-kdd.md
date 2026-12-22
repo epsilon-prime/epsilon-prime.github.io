@@ -7,7 +7,7 @@ authors:
   - "Anshumali Shrivastava"
 venue: "KDD 2025"
 year: 2025
-scholarOrder: 14
+scholarOrder: 15
 projects: []
 demos: []
 posts: []

@@ -2,26 +2,74 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { paths } from '../../lib/paths';
-import { sortPapersByDateDesc } from '../../lib/papers';
+import {
+  isPreprintPaper,
+  isPublishedPaper,
+  PREPRINT_LIST_LIMIT,
+  sortPapersByDateDesc,
+} from '../../lib/papers';
 
 const papers = sortPapersByDateDesc(await getCollection('papers'));
+const published = papers.filter(isPublishedPaper);
+const preprints = papers.filter(isPreprintPaper).slice(0, PREPRINT_LIST_LIMIT);
 ---
 
 <BaseLayout title="Publications" description="Papers from Epsilon Prime Research.">
   <h1 class="page-title">Publications</h1>
-  <p class="page-intro">Selected publications from the lab and collaborators.</p>
-  <div class="stack">
-    {
-      papers.map((paper) => (
-        <a class="list-item" href={paths.paper(paper.id)}>
-          <h3>{paper.data.title}</h3>
-          <p class="meta">
-            {paper.data.authors.join(', ')}
-            {paper.data.venue ? ` · ${paper.data.venue}` : ''}
-            {paper.data.year != null ? ` · ${paper.data.year}` : ''}
-          </p>
-        </a>
-      ))
-    }
-  </div>
+  <p class="page-intro">Published papers and the latest preprints from the lab and collaborators.</p>
+
+  {
+    published.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>Published</h2>
+        </div>
+        <div class="stack">
+          {published.map((paper) => (
+            <a class="list-item" href={paths.paper(paper.id)}>
+              <h3>{paper.data.title}</h3>
+              <p class="meta">
+                {paper.data.authors.join(', ')}
+                {paper.data.venue ? ` · ${paper.data.venue}` : ''}
+                {paper.data.year != null ? ` · ${paper.data.year}` : ''}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    preprints.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>Latest preprints</h2>
+        </div>
+        <p class="meta section-note">
+          For the full list of publications, see{' '}
+          <a
+            href="https://scholar.google.com/citations?user=ymdbDZwAAAAJ&hl=en"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Google Scholar
+          </a>
+          .
+        </p>
+        <div class="stack">
+          {preprints.map((paper) => (
+            <a class="list-item" href={paths.paper(paper.id)}>
+              <h3>{paper.data.title}</h3>
+              <p class="meta">
+                {paper.data.authors.join(', ')}
+                {paper.data.venue ? ` · ${paper.data.venue}` : ''}
+                {paper.data.year != null ? ` · ${paper.data.year}` : ''}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

@@ -27,3 +27,15 @@ export function sortPapersByDateDesc(papers: Paper[]): Paper[] {
     (a, b) => paperRecency(b) - paperRecency(a) || a.data.title.localeCompare(b.data.title),
   );
 }
+
+/** Conference, journal, or thesis venue. arXiv-only entries are preprints. */
+export function isPublishedPaper(paper: Paper): boolean {
+  const venue = paper.data.venue?.trim() ?? '';
+  return venue.length > 0 && !/arxiv/i.test(venue);
+}
+
+export function isPreprintPaper(paper: Paper): boolean {
+  return !isPublishedPaper(paper);
+}
+
+export const PREPRINT_LIST_LIMIT = 10;

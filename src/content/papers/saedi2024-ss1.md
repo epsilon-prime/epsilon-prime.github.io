@@ -9,7 +9,7 @@ authors:
   - "Anshumali Shrivastava"
 venue: "NeurIPS 2024"
 year: 2024
-scholarOrder: 18
+scholarOrder: 19
 projects: []
 demos: []
 posts: []

@@ -14,7 +14,7 @@ authors:
   - "et al."
 venue: "arXiv preprint"
 year: 2025
-scholarOrder: 12
+scholarOrder: 13
 pdfUrl: https://arxiv.org/abs/2510.06189
 projects: [research-engineer]
 demos: []
