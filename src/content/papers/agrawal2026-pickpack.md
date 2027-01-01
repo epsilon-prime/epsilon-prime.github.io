@@ -14,7 +14,7 @@ abstract: "Due to a growing range of applications, long-context processing and l
 pdfUrl: https://arxiv.org/abs/2612.01902
 projects: [epsilon-engine, epsilon-edge]
 demos: []
-posts: []
+posts: [pickpack]
 ---
 
 Accepted at ICLR 2027. [OpenReview](https://openreview.net/forum?id=Mgk5lTKXSn).

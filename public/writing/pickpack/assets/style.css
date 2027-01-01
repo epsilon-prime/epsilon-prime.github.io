@@ -1,0 +1,167 @@
+/* PickPack blog post: text and figure styles, limited to the post. Light and dark follow the site's switch. */
+.pickpack-post {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --panel: #f7f7f8;
+  --ink: #191919;
+  --ink-2: #555555;
+  --ink-3: #777777;
+  --rule: #e7e7e7;
+  --axis: #c2c2c2;
+  --link: #1b64be;
+  --s1: #257de0;          
+  --s2: #f47230;          
+  --s3: #00b894;          
+  --s4: #f2a600;
+  --base: #9a9a9a;        
+  --skip: #d0d0d0;        
+  --ood: #ec4647;         
+  --seq0: #f2f7fd; --seq1: #9dc8f7; --seq2: #338ced; --seq3: #1b64be; --seq4: #0e3d7e;
+  --code-bg: #f5f5f6;
+}
+html[data-theme="dark"] .pickpack-post {
+    color-scheme: dark;
+    --page: #121212;
+    --surface: #191919;
+    --panel: #1f1f1f;
+    --ink: #efefef;
+    --ink-2: #b4b4b4;
+    --ink-3: #9c9c9c;
+    --rule: #303030;
+    --axis: #474747;
+    --link: #6aabf1;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+    --base: #8a8a8a;
+    --skip: #4a4a4a;
+    --ood: #eb6263;
+    --seq0: #1f2630; --seq1: #1757ac; --seq2: #257de0; --seq3: #6aabf1; --seq4: #cce3fd;
+    --code-bg: #1d1d1d;
+  }
+.pickpack-post * { box-sizing: border-box; }
+.pickpack-post {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+.pickpack-post a { color: var(--link); text-decoration: none; }
+.pickpack-post a:hover { text-decoration: underline; }
+.pickpack-post.wrap, .pickpack-post .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.pickpack-post header.post-head { padding: 56px 0 8px; }
+.pickpack-post .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.pickpack-post h1.title { font-size: 40px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+.pickpack-post .dek { font-size: 20px; line-height: 1.45; color: var(--ink-2); margin: 0 0 20px; }
+.pickpack-post .byline { font-size: 15px; color: var(--ink-2); margin: 0 0 4px; }
+.pickpack-post .byline .aff { color: var(--ink-3); }
+.pickpack-post .meta { font-size: 14px; color: var(--ink-3); margin: 6px 0 0; display: flex; gap: 14px; flex-wrap: wrap; }
+.pickpack-post .meta a { font-weight: 600; }
+.pickpack-post article { padding-bottom: 80px; }
+.pickpack-post article h2 { font-size: 26px; line-height: 1.25; margin: 48px 0 12px; }
+.pickpack-post article h3 { font-size: 20px; margin: 34px 0 8px; }
+.pickpack-post article p, .pickpack-post article li { margin: 0 0 14px; }
+.pickpack-post article ol, .pickpack-post article ul { padding-left: 24px; }
+.pickpack-post article table { border-collapse: collapse; width: 100%; margin: 8px 0 18px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.pickpack-post article th, .pickpack-post article td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: right; }
+.pickpack-post article th:first-child, .pickpack-post article td:first-child { text-align: left; }
+.pickpack-post article th { font-weight: 600; color: var(--ink-2); }
+.pickpack-post article pre { background: var(--code-bg); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+.pickpack-post article code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+.pickpack-post .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.pickpack-post .loading { color: var(--ink-3); padding: 40px 0; }
+.pickpack-post .widget {
+  position: relative;
+  margin: 22px -60px 26px;
+  padding: 18px 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+@media (max-width: 860px) {
+.pickpack-post .widget { margin-left: 0; margin-right: 0; padding: 14px 12px; }
+}
+.pickpack-post .w-title { font-weight: 600; font-size: 15px; margin: 0 0 2px; }
+.pickpack-post .w-sub { color: var(--ink-3); font-size: 13px; margin: 0 0 12px; }
+.pickpack-post .w-row { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+.pickpack-post .w-col { flex: 1 1 240px; min-width: 220px; }
+.pickpack-post .w-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 12px; }
+.pickpack-post .w-label { color: var(--ink-3); font-size: 12px; margin-right: 6px; }
+.pickpack-post .w-note { color: var(--ink-3); font-size: 12px; margin-top: 8px; }
+.pickpack-post .w-status { min-height: 20px; color: var(--ink-2); margin-top: 6px; }
+.pickpack-post canvas, .pickpack-post svg.chart { display: block; max-width: 100%; height: auto; }
+.pickpack-post canvas { image-rendering: pixelated; }
+.pickpack-post .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
+.pickpack-post .seg button {
+  font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--ink-2);
+  padding: 4px 10px; cursor: pointer; border-right: 1px solid var(--rule);
+}
+.pickpack-post .seg button:last-child { border-right: 0; }
+.pickpack-post .seg button.on { background: var(--ink); color: var(--surface); }
+.pickpack-post .btn {
+  font: inherit; font-size: 13px; border: 1px solid var(--axis); background: transparent; color: var(--ink);
+  border-radius: 8px; padding: 4px 12px; cursor: pointer;
+}
+.pickpack-post .btn:hover, .pickpack-post .seg button:hover:not(.on) { background: var(--panel); }
+.pickpack-post .btn:focus-visible, .pickpack-post .seg button:focus-visible, .pickpack-post input[type=range]:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.pickpack-post input[type=range] { accent-color: var(--ink); width: 180px; vertical-align: middle; }
+.pickpack-post .stat { margin: 0 0 14px; }
+.pickpack-post .stat .v { font-size: 30px; font-weight: 600; line-height: 1.1; }
+.pickpack-post .stat .l { color: var(--ink-2); font-size: 13px; }
+.pickpack-post .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-variant-numeric: tabular-nums; }
+.pickpack-post .kv .k { color: var(--ink-3); }
+.pickpack-post .kv .v { font-weight: 600; }
+.pickpack-post .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-2); font-size: 12px; margin: 4px 0 8px; }
+.pickpack-post .legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.pickpack-post .legend .sq { border-radius: 2px; }
+.pickpack-post .legend .dash { display: inline-block; width: 18px; border-top: 1.5px dashed var(--ink-3); margin-right: 6px; vertical-align: 3px; }
+.pickpack-post .legend .line { display: inline-block; width: 18px; border-top: 2px solid var(--ink); margin-right: 6px; vertical-align: 3px; }
+.pickpack-post .gradbar { height: 10px; width: 160px; border-radius: 2px; display: inline-block; vertical-align: -1px; margin: 0 6px; }
+.pickpack-post .tip {
+  position: absolute; display: none; pointer-events: none; z-index: 5;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--rule);
+  box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px; padding: 7px 10px;
+  font-size: 12px; line-height: 1.45; max-width: 260px; font-variant-numeric: tabular-nums;
+}
+.pickpack-post .tip .tip-strong { font-weight: 600; font-size: 13px; }
+.pickpack-post details.data { margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+.pickpack-post details.data summary { cursor: pointer; color: var(--ink-3); }
+.pickpack-post details.data table { border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.pickpack-post details.data th, .pickpack-post details.data td { border-bottom: 1px solid var(--rule); padding: 3px 8px; text-align: right; }
+.pickpack-post details.data th:first-child, .pickpack-post details.data td:first-child { text-align: left; }
+.pickpack-post svg.chart text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.pickpack-post svg.chart, .pickpack-post canvas { -webkit-user-select: none; user-select: none; }
+.pickpack-post article figure.img { margin: 28px 0; }
+.pickpack-post article figure.img img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.pickpack-post .results { margin: 22px -60px 26px; overflow-x: auto; font-size: 14px; line-height: 1.45; }
+@media (max-width: 860px) {
+.pickpack-post .results { margin-left: 0; margin-right: 0; }
+}
+.pickpack-post .results table { margin: 0; font-size: 14px; }
+.pickpack-post .results th, .pickpack-post .results td { white-space: nowrap; }
+.pickpack-post .results th.l, .pickpack-post .results .models td:nth-child(-n+3) { text-align: left; }
+.pickpack-post .results .t { font-weight: 600; font-size: 15px; margin: 0 0 6px; position: sticky; left: 0; }
+.pickpack-post .results .n { color: var(--ink-3); font-size: 12.5px; margin: 8px 0 0; position: sticky; left: 0; }
+.pickpack-post .results tr.g th { border-bottom: 0; padding-bottom: 0; text-align: center; }
+.pickpack-post .results tr.top td { border-top: 1px solid var(--axis); }
+.pickpack-post .results tr.sub td:first-child { padding-left: 24px; }
+.pickpack-post .results tr.best td { background: var(--panel); }
+.pickpack-post .results .d { color: var(--ink-3); font-size: 12.5px; }
+.pickpack-post .results .m { font-variant: small-caps; }
+.pickpack-post .results sub, .pickpack-post .results sup { line-height: 0; }
+.pickpack-post .results .million { font-size: 13px; }
+.pickpack-post .results .million th, .pickpack-post .results .million td { padding: 6px 5px; }
+.pickpack-post .results .million td:nth-child(6), .pickpack-post .results .million td:nth-child(10) { padding-left: 14px; }
+/* inside the site's post page: its background, flush left like its text; wide figures and tables reach to the right */
+.pickpack-post { background: transparent; }
+.pickpack-post p, .pickpack-post li, .pickpack-post h2, .pickpack-post h3 { color: inherit; }
+.pickpack-post p.byline { color: var(--ink-2); }
+.pickpack-post p.meta, .pickpack-post .w-sub, .pickpack-post .w-note, .pickpack-post .results .n { color: var(--ink-3); }
+@media (min-width: 1000px) { .pickpack-post .widget, .pickpack-post .results { margin-left: 0; margin-right: -120px; } }
+@media (max-width: 999px) { .pickpack-post .widget, .pickpack-post .results { margin-left: 0; margin-right: 0; } }
+.pickpack-post p.meta { margin-bottom: 28px; }
+.pickpack-post a { color: var(--accent); }
