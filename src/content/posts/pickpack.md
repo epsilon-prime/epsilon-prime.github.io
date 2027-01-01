@@ -1,7 +1,7 @@
 ---
 title: "Process Millions of Tokens with Any Model Using PickPack"
 type: blog
-summary: "PickPack adds sparse attention to any training-free position map inside FlashAttention: context extension to millions of tokens, more accurate and lower latency than dense attention."
+summary: "PickPack adds sparse attention to any training-free position map inside FlashAttention, scaling context to millions of tokens with better accuracy and speed than dense attention."
 pubDate: 2026-12-28
 projects: []
 papers: []
